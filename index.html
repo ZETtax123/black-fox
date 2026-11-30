@@ -137,7 +137,7 @@
         }
         .mobile-menu a:hover { color: var(--fox-500); }
         
-        /* ===== ГЛАВНЫЙ ЭКРАН ===== */
+        /* ===== ГЛАВНЫЙ ЭКРАН (ИСПРАВЛЕНО) ===== */
         .hero {
             background-image: linear-gradient(rgba(12, 10, 9, 0.6), rgba(12, 10, 9, 0.85)), url('https://images.unsplash.com/photo-1445510861639-565a15318814?q=80&w=1920&auto=format&fit=crop');
             background-size: cover;
@@ -148,7 +148,7 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            padding: 100px 1rem 120px;
+            padding: 90px 1rem 100px;
         }
         
         .hero-content {
@@ -158,9 +158,10 @@
             width: 100%;
         }
         
+        /* УМЕНЬШЕН ЛОГОТИП */
         .hero-logo {
-            height: 6rem;
-            margin: 0 auto 1.5rem;
+            height: 4rem;
+            margin: 0 auto 1rem;
             filter: brightness(0) invert(1);
         }
         
@@ -169,26 +170,26 @@
             font-weight: 500;
             letter-spacing: 0.2em;
             text-transform: uppercase;
-            margin-bottom: 1rem;
-            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.75rem;
         }
         
         .hero-title {
             font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
+            font-size: 2rem;
             font-weight: 700;
             color: var(--white);
-            margin-bottom: 1.25rem;
+            margin-bottom: 1rem;
             line-height: 1.2;
         }
         .hero-title em { font-style: italic; color: var(--stone-300); }
         
         .hero-description {
-            font-size: 1rem;
+            font-size: 0.9rem;
             color: var(--stone-300);
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             font-weight: 300;
-            line-height: 1.7;
+            line-height: 1.6;
             max-width: 42rem;
             margin-left: auto;
             margin-right: auto;
@@ -197,7 +198,7 @@
         .hero-buttons {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.75rem;
             justify-content: center;
             max-width: 28rem;
             margin: 0 auto;
@@ -206,10 +207,10 @@
         .btn-primary {
             background-color: var(--fox-600);
             color: var(--white);
-            padding: 1rem 2rem;
+            padding: 0.875rem 2rem;
             border-radius: 2px;
             font-weight: 600;
-            font-size: 1.125rem;
+            font-size: 1rem;
             text-decoration: none;
             transition: all 0.3s;
             display: inline-block;
@@ -220,10 +221,10 @@
         .btn-secondary {
             border: 1px solid var(--stone-400);
             color: var(--white);
-            padding: 1rem 2rem;
+            padding: 0.875rem 2rem;
             border-radius: 2px;
             font-weight: 600;
-            font-size: 1.125rem;
+            font-size: 1rem;
             text-decoration: none;
             transition: all 0.3s;
             backdrop-filter: blur(4px);
@@ -448,7 +449,6 @@
             margin-top: 0.25rem;
         }
         
-        /* Кнопка закрытия в модальном окне */
         .modal-close {
             background: rgba(255,255,255,0.1);
             border: none;
@@ -694,7 +694,7 @@
         }
         .footer-links a:hover { color: var(--white); }
         
-        /* ===== ПОЛНОЭКРАННЫЙ ПРОСМОТР ФОТО (ИСПРАВЛЕНО) ===== */
+        /* ===== ПОЛНОЭКРАННЫЙ ПРОСМОТР (ИСПРАВЛЕНО ДЛЯ ДЕСКТОПА) ===== */
         .fullscreen-viewer {
             position: fixed;
             inset: 0;
@@ -713,32 +713,33 @@
             object-fit: contain;
         }
         
-        /* Большая заметная кнопка закрытия для телефона */
+        /* Большой крестик для десктопа */
         .fullscreen-close {
             position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(217, 119, 6, 0.9);
-            border: 2px solid var(--white);
+            top: 30px;
+            right: 30px;
+            background: rgba(217, 119, 6, 0.95);
+            border: 3px solid var(--white);
             color: var(--white);
             cursor: pointer;
-            width: 56px;
-            height: 56px;
+            width: 70px;
+            height: 70px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: all 0.3s;
             z-index: 2001;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
         }
         .fullscreen-close:hover {
             background: var(--fox-600);
-            transform: scale(1.1);
+            transform: scale(1.15);
+            box-shadow: 0 8px 25px rgba(217, 119, 6, 0.4);
         }
         .fullscreen-close svg {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
         }
         
         /* ===== АДАПТИВНОСТЬ ===== */
@@ -750,9 +751,11 @@
         @media (max-width: 768px) {
             .header-phone, .btn-book.desktop-only { display: none; }
             .mobile-menu-btn { display: block; }
-            .hero-title { font-size: 2rem; }
-            .hero-logo { height: 5rem; }
-            .hero { padding: 90px 1rem 100px; }
+            .hero-title { font-size: 1.75rem; }
+            .hero-logo { height: 3.5rem; }
+            .hero { padding: 85px 1rem 90px; }
+            .hero-subtitle { font-size: 0.7rem; }
+            .hero-description { font-size: 0.85rem; }
             .hero-stats { display: none; }
             .about-grid, .footer-grid { grid-template-columns: 1fr; }
             .rooms-grid, .activities-grid { grid-template-columns: 1fr; }
@@ -771,8 +774,8 @@
                 right: 15px;
             }
             .fullscreen-close svg {
-                width: 32px;
-                height: 32px;
+                width: 28px;
+                height: 28px;
             }
         }
     </style>
@@ -1133,7 +1136,6 @@
             document.body.style.overflow = 'auto';
         }
 
-        // Закрытие модалки по клику на фон
         document.querySelectorAll('.modal').forEach(modal => {
             modal.addEventListener('click', function(e) {
                 if (e.target === this) {
@@ -1154,7 +1156,6 @@
             document.body.style.overflow = 'auto';
         }
 
-        // Закрытие по клику на фон полноэкранного просмотрщика
         document.getElementById('fullscreen-viewer').addEventListener('click', function(e) {
             if (e.target === this) {
                 closeFullscreen();
