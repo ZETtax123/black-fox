@@ -141,11 +141,11 @@
         }
         .mobile-menu a:hover { color: var(--fox-600); }
         
-        /* ===== ГЛАВНЫЙ ЭКРАН ===== */
+        /* ===== ГЛАВНЫЙ ЭКРАН (ИСПРАВЛЕНО) ===== */
         .hero {
             background-image: linear-gradient(rgba(12, 10, 9, 0.55), rgba(12, 10, 9, 0.8)), url('hero-bg.jpg');
             background-size: cover;
-            background-position: center;
+            background-position: center center;
             background-attachment: fixed;
             min-height: 100vh;
             display: flex;
@@ -858,12 +858,26 @@
         }
         .fullscreen-close svg { width: 32px; height: 32px; }
         
+        /* ===== АДАПТИВНОСТЬ ===== */
         @media (max-width: 1024px) {
             .rooms-grid { grid-template-columns: repeat(2, 1fr); }
             .activities-grid { grid-template-columns: repeat(2, 1fr); }
         }
         
         @media (max-width: 768px) {
+            /* ИСПРАВЛЕНИЕ РАЗМЫТИЯ ФОНА НА МОБИЛЬНЫХ */
+            .hero {
+                background-attachment: scroll;
+                background-image: linear-gradient(rgba(12, 10, 9, 0.35), rgba(12, 10, 9, 0.65)), url('hero-bg.jpg');
+                background-size: cover;
+                background-position: center center;
+            }
+            .hero-title,
+            .hero-subtitle,
+            .hero-description {
+                text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+            }
+            
             .header-phone, .btn-book.desktop-only { display: none; }
             .mobile-menu-btn { display: block; }
             .hero-title { font-size: 1.75rem; }
