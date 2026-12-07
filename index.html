@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
     
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,10 +22,9 @@
         }
         
         :root {
-            /* ЯРКИЙ ЗЕЛЁНЫЙ (вместо хаки) */
-            --fox-500: #7FA844;
-            --fox-600: #6B8E38;
-            --fox-700: #556B2F;
+            --fox-500: #A0693A;
+            --fox-600: #8B5A2B;
+            --fox-700: #6B4423;
             --taiga-900: #0c0a09;
             --taiga-800: #1c1917;
             --taiga-700: #292524;
@@ -43,7 +42,6 @@
         
         .font-serif { font-family: 'Playfair Display', serif; }
         
-        /* ===== ШАПКА (БЕЛАЯ) ===== */
         header {
             position: fixed;
             width: 100%;
@@ -143,7 +141,7 @@
         }
         .mobile-menu a:hover { color: var(--fox-600); }
         
-        /* ===== ГЛАВНЫЙ ЭКРАН ===== */
+        /* ===== ГЛАВНЫЙ ЭКРАН (УВЕЛИЧЕННЫЕ ШРИФТЫ) ===== */
         .hero {
             background-image: linear-gradient(rgba(12, 10, 9, 0.55), rgba(12, 10, 9, 0.8)), url('hero-bg.jpg');
             background-size: cover;
@@ -164,42 +162,33 @@
             width: 100%;
         }
         
-        /* ЛОГОТИП БЕЗ ПОДЛОЖКИ — белый, читается на фото */
         .hero-logo {
-            height: 7rem;
+            height: 7.5rem;
             width: auto;
             display: block;
-            margin: 0 auto 1.5rem;
-            filter: brightness(0) invert(1); /* делаем чёрный логотип белым */
-            drop-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            margin: 0 auto 1.75rem;
+            filter: brightness(0) invert(1) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
         }
         
-        .hero-subtitle {
-            color: var(--fox-500);
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-        }
-        
+        /* УВЕЛИЧЕННЫЙ ЗАГОЛОВОК */
         .hero-title {
             font-family: 'Playfair Display', serif;
-            font-size: 2.75rem;
-            font-weight: 700;
+            font-size: 3.75rem;
+            font-weight: 800;
             color: var(--white);
-            margin-bottom: 1.25rem;
-            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            line-height: 1.15;
         }
         .hero-title em { font-style: italic; color: var(--stone-300); }
         
+        /* УВЕЛИЧЕННОЕ ОПИСАНИЕ */
         .hero-description {
-            font-size: 1.05rem;
+            font-size: 1.35rem;
             color: var(--stone-300);
-            margin-bottom: 1.75rem;
-            font-weight: 300;
+            margin-bottom: 2rem;
+            font-weight: 400;
             line-height: 1.7;
-            max-width: 44rem;
+            max-width: 46rem;
             margin-left: auto;
             margin-right: auto;
         }
@@ -207,19 +196,20 @@
         .hero-buttons {
             display: flex;
             flex-direction: column;
-            gap: 0.875rem;
+            gap: 1rem;
             justify-content: center;
-            max-width: 30rem;
+            max-width: 32rem;
             margin: 0 auto;
         }
         
+        /* УВЕЛИЧЕННЫЕ КНОПКИ */
         .btn-primary {
             background-color: var(--fox-600);
             color: var(--white);
-            padding: 1rem 2.25rem;
+            padding: 1.2rem 2.75rem;
             border-radius: 2px;
-            font-weight: 600;
-            font-size: 1.1rem;
+            font-weight: 700;
+            font-size: 1.25rem;
             text-decoration: none;
             transition: all 0.3s;
             display: inline-block;
@@ -232,10 +222,10 @@
         .btn-secondary {
             border: 1px solid var(--stone-400);
             color: var(--white);
-            padding: 1rem 2.25rem;
+            padding: 1.2rem 2.75rem;
             border-radius: 2px;
-            font-weight: 600;
-            font-size: 1.1rem;
+            font-weight: 700;
+            font-size: 1.25rem;
             text-decoration: none;
             transition: all 0.3s;
             backdrop-filter: blur(4px);
@@ -297,7 +287,6 @@
         }
         .text-center { text-align: center; margin-bottom: 4rem; }
         
-        /* ===== СВЕТЛЫЕ СЕКЦИИ ===== */
         .section-light {
             background-color: var(--cream-white);
             color: var(--stone-700);
@@ -312,7 +301,6 @@
         .section-beige .section-title { color: var(--taiga-900); }
         .section-beige .section-subtitle { color: var(--stone-600); }
         
-        /* ===== О НАС ===== */
         .about-section { background-color: var(--cream-white); }
         .about-grid {
             display: grid;
@@ -356,7 +344,6 @@
         }
         .about-images img:first-child { margin-top: 2rem; }
         
-        /* ===== ПРОЖИВАНИЕ ===== */
         .rooms-section { background-color: var(--cream-beige); }
         .rooms-grid {
             display: grid;
@@ -374,7 +361,7 @@
         }
         .room-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 32px -10px rgba(107, 142, 56, 0.3);
+            box-shadow: 0 12px 32px -10px rgba(107, 68, 35, 0.3);
             border-color: var(--fox-500);
         }
         .room-card img { width: 100%; height: 16rem; object-fit: cover; }
@@ -429,7 +416,6 @@
         .btn-outline:hover { background-color: var(--fox-600); color: var(--white); }
         .text-center-btn { text-align: center; margin-top: 3rem; }
         
-        /* ===== МОДАЛЬНЫЕ ОКНА ===== */
         .modal {
             display: none;
             position: fixed;
@@ -546,7 +532,6 @@
         }
         .gallery-grid-9 img { height: 250px; }
         
-        /* ===== АКТИВНОСТИ ===== */
         .activities-section { background-color: var(--cream-white); }
         .activities-grid {
             display: grid;
@@ -596,7 +581,6 @@
         }
         .activity-card:hover .activity-content p { opacity: 1; }
         
-        /* ===== ФУТЕР ===== */
         footer {
             background-color: var(--cream-beige);
             border-top: 1px solid var(--cream-dark);
@@ -641,7 +625,6 @@
         }
         .contact-value:hover { color: var(--fox-600); }
         
-        /* ===== ФОРМА ЗАЯВКИ ===== */
         .booking-form {
             background-color: var(--cream-white);
             padding: 2rem;
@@ -844,7 +827,7 @@
             position: fixed;
             top: 30px;
             right: 30px;
-            background: rgba(107, 142, 56, 0.95);
+            background: rgba(107, 68, 35, 0.95);
             border: 3px solid var(--white);
             color: var(--white);
             cursor: pointer;
@@ -878,7 +861,6 @@
                 background-position: center center;
             }
             .hero-title,
-            .hero-subtitle,
             .hero-description {
                 text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
             }
@@ -886,10 +868,9 @@
             .header-phone, .btn-book.desktop-only { display: none; }
             .mobile-menu-btn { display: block; }
             
-            .hero-title { font-size: 2rem; }
-            .hero-logo { height: 5rem; }
-            .hero-subtitle { font-size: 0.8rem; }
-            .hero-description { font-size: 0.95rem; }
+            .hero-title { font-size: 2.5rem; font-weight: 800; }
+            .hero-logo { height: 5.5rem; }
+            .hero-description { font-size: 1.1rem; font-weight: 400; }
             
             .hero { padding: 85px 1rem 90px; }
             .hero-stats { display: none; }
@@ -908,6 +889,44 @@
                 right: 15px;
             }
             .fullscreen-close svg { width: 28px; height: 28px; }
+        }
+        
+        /* ===== КОМПАКТНЫЙ РЕЖИМ ДЛЯ MACBOOK (УВЕЛИЧЕННЫЕ ШРИФТЫ) ===== */
+        @media (max-height: 950px) and (min-width: 769px) {
+            .hero {
+                padding: 70px 1rem 80px;
+            }
+            .hero-logo {
+                height: 6rem;
+                margin: 0 auto 1.25rem;
+            }
+            .hero-title {
+                font-size: 3rem;
+                margin-bottom: 1.25rem;
+            }
+            .hero-description {
+                font-size: 1.15rem;
+                margin-bottom: 1.5rem;
+            }
+            .hero-buttons {
+                gap: 0.75rem;
+            }
+            .btn-primary,
+            .btn-secondary {
+                padding: 1rem 2.25rem;
+                font-size: 1.1rem;
+            }
+            .stats-container {
+                padding: 1rem 2rem;
+                gap: 1.5rem;
+            }
+            .stat-number {
+                font-size: 1.5rem;
+            }
+            .stat-label {
+                font-size: 0.8rem;
+                margin-top: 0.15rem;
+            }
         }
     </style>
 </head>
@@ -942,9 +961,8 @@
 
     <section class="hero">
         <div class="hero-content">
-            <!-- Логотип БЕЗ подложки — белый, читается на тёмном фоне фото -->
+            <!-- НАДПИСЬ "ХМАО - ЮГРА" УДАЛЕНА -->
             <img src="logo.png" alt="Черный Лис" class="hero-logo">
-            <p class="hero-subtitle">Ханты-Мансийский автономный округ — Югра</p>
             <h2 class="hero-title">По следам <em>хорошего отдыха</em>...</h2>
             <p class="hero-description">
                 Благоустроенная территория на берегу водоёма.<br>
