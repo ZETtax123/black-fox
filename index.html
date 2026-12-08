@@ -141,7 +141,7 @@
         }
         .mobile-menu a:hover { color: var(--fox-600); }
         
-        /* ===== ГЛАВНЫЙ ЭКРАН (УВЕЛИЧЕННЫЕ ШРИФТЫ) ===== */
+        /* ===== ГЛАВНЫЙ ЭКРАН ===== */
         .hero {
             background-image: linear-gradient(rgba(12, 10, 9, 0.55), rgba(12, 10, 9, 0.8)), url('hero-bg.jpg');
             background-size: cover;
@@ -170,7 +170,6 @@
             filter: brightness(0) invert(1) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
         }
         
-        /* УВЕЛИЧЕННЫЙ ЗАГОЛОВОК */
         .hero-title {
             font-family: 'Playfair Display', serif;
             font-size: 3.75rem;
@@ -181,7 +180,6 @@
         }
         .hero-title em { font-style: italic; color: var(--stone-300); }
         
-        /* УВЕЛИЧЕННОЕ ОПИСАНИЕ */
         .hero-description {
             font-size: 1.35rem;
             color: var(--stone-300);
@@ -202,7 +200,6 @@
             margin: 0 auto;
         }
         
-        /* УВЕЛИЧЕННЫЕ КНОПКИ */
         .btn-primary {
             background-color: var(--fox-600);
             color: var(--white);
@@ -330,6 +327,7 @@
         }
         .about-text li span:first-child { color: var(--fox-600); font-weight: 700; }
         
+        /* ИСПРАВЛЕНО: убран отступ у первого фото — все 4 фото теперь ровные */
         .about-images {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -342,7 +340,6 @@
             border-radius: 2px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
-        .about-images img:first-child { margin-top: 2rem; }
         
         .rooms-section { background-color: var(--cream-beige); }
         .rooms-grid {
@@ -891,7 +888,7 @@
             .fullscreen-close svg { width: 28px; height: 28px; }
         }
         
-        /* ===== КОМПАКТНЫЙ РЕЖИМ ДЛЯ MACBOOK (УВЕЛИЧЕННЫЕ ШРИФТЫ) ===== */
+        /* ===== КОМПАКТНЫЙ РЕЖИМ ДЛЯ MACBOOK ===== */
         @media (max-height: 950px) and (min-width: 769px) {
             .hero {
                 padding: 70px 1rem 80px;
@@ -961,7 +958,6 @@
 
     <section class="hero">
         <div class="hero-content">
-            <!-- НАДПИСЬ "ХМАО - ЮГРА" УДАЛЕНА -->
             <img src="logo.png" alt="Черный Лис" class="hero-logo">
             <h2 class="hero-title">По следам <em>хорошего отдыха</em>...</h2>
             <p class="hero-description">
@@ -1002,9 +998,12 @@
                     </ul>
                     <p>«Черный лис» подходит для семейного отдыха, встречи с друзьями, корпоратива и праздника.</p>
                 </div>
+                <!-- 4 ФОТО В РОВНОЙ СЕТКЕ 2×2 -->
                 <div class="about-images">
                     <img src="cabin1.jpg" alt="Уютный домик в берёзовой роще">
                     <img src="cabin2.jpg" alt="Большой дом с гирляндами зимой">
+                    <img src="cabin3.jpg" alt="Двухэтажный дом в зимнем лесу">
+                    <img src="cabin4-winter.jpg" alt="Уютный домик с гирляндами в сумерках">
                 </div>
             </div>
         </div>
