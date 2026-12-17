@@ -135,7 +135,6 @@
         .about-images { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         .about-images img { width: 100%; height: 16rem; object-fit: cover; border-radius: 2px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
         
-        /* ===== ПРОЖИВАНИЕ — ИСПРАВЛЕННОЕ ВЫРАВНИВАНИЕ ===== */
         .rooms-section { background-color: var(--cream-beige); }
         .rooms-grid { 
             display: grid; 
@@ -160,39 +159,20 @@
             box-shadow: 0 12px 32px -10px rgba(107, 68, 35, 0.3); 
             border-color: var(--fox-500); 
         }
-        .room-card img { 
-            width: 100%; 
-            height: 16rem; 
-            object-fit: cover; 
-            flex-shrink: 0; 
-        }
-        .room-card-content { 
-            padding: 1.5rem; 
-            flex-grow: 1; 
-            display: flex; 
-            flex-direction: column; 
-        }
-        .room-card h3 { 
-            font-family: 'Playfair Display', serif; 
-            font-size: 1.5rem; 
-            font-weight: 700; 
-            color: var(--taiga-900); 
-            margin-bottom: 0.5rem; 
-        }
+        .room-card img { width: 100%; height: 16rem; object-fit: cover; flex-shrink: 0; }
+        .room-card-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .room-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--taiga-900); margin-bottom: 0.5rem; }
         .room-card-features { 
             display: flex; 
-            gap: 1rem; 
-            font-size: 0.875rem; 
+            flex-wrap: wrap;
+            gap: 0.5rem; 
+            font-size: 0.8rem; 
             color: var(--stone-600); 
             margin-bottom: 1rem; 
+            align-items: center;
         }
-        .room-card-description { 
-            color: var(--stone-600); 
-            font-size: 0.875rem; 
-            line-height: 1.6; 
-            margin-bottom: 1.5rem; 
-            flex-grow: 1;
-        }
+        .room-card-features span { white-space: nowrap; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .room-card-description { color: var(--stone-600); font-size: 0.875rem; line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1; }
         .room-card-footer { 
             display: flex; 
             justify-content: space-between; 
@@ -203,15 +183,7 @@
         }
         .room-price { font-size: 1.25rem; font-weight: 700; color: var(--taiga-900); }
         .room-price span { font-size: 0.875rem; font-weight: 400; color: var(--stone-500); }
-        .room-link { 
-            color: var(--fox-600); 
-            font-weight: 500; 
-            font-size: 0.875rem; 
-            text-transform: uppercase; 
-            letter-spacing: 0.05em; 
-            text-decoration: none; 
-            white-space: nowrap;
-        }
+        .room-link { color: var(--fox-600); font-weight: 500; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; white-space: nowrap; }
         .btn-outline { display: inline-block; border: 1px solid var(--fox-600); color: var(--fox-600); padding: 0.75rem 2rem; border-radius: 2px; font-weight: 500; text-decoration: none; transition: all 0.3s; }
         .btn-outline:hover { background-color: var(--fox-600); color: var(--white); }
         .text-center-btn { text-align: center; margin-top: 3rem; }
@@ -271,20 +243,51 @@
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--fox-600); }
         .form-group textarea { resize: vertical; min-height: 80px; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .btn-submit { width: 100%; background-color: var(--fox-600); color: var(--white); font-weight: 600; padding: 1rem; border-radius: 2px; border: none; cursor: pointer; transition: all 0.3s; margin-top: 0.5rem; font-size: 1rem; }
+        .btn-submit { 
+            width: 100%; 
+            background-color: var(--fox-600); 
+            color: var(--white); 
+            font-weight: 600; 
+            padding: 1rem; 
+            border-radius: 2px; 
+            border: none; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            margin-top: 0.5rem; 
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
         .btn-submit:hover { background-color: var(--fox-500); }
+        .btn-submit:disabled { background-color: var(--stone-500); cursor: not-allowed; }
         .form-disclaimer { font-size: 0.75rem; color: var(--stone-600); text-align: center; margin-top: 1rem; }
         
-        .booking-result { display: none; margin-top: 1.5rem; padding: 1.5rem; background-color: var(--white); border: 1px solid var(--fox-600); border-radius: 4px; }
-        .booking-result.active { display: block; }
-        .booking-result h4 { font-family: 'Playfair Display', serif; color: var(--fox-600); font-size: 1.25rem; margin-bottom: 1rem; }
-        .booking-result-text { background-color: var(--cream-white); border: 1px solid var(--cream-dark); border-radius: 2px; padding: 1rem; color: var(--stone-700); font-size: 0.9rem; line-height: 1.7; white-space: pre-wrap; margin-bottom: 1rem; max-height: 250px; overflow-y: auto; }
-        .booking-result-buttons { display: flex; flex-direction: column; gap: 0.75rem; }
-        .btn-copy-open { background-color: #0077FF; color: white; padding: 0.875rem 1.5rem; border-radius: 2px; border: none; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
-        .btn-copy-open:hover { background-color: #0055CC; }
-        .btn-copy-only { background-color: transparent; color: var(--stone-700); padding: 0.75rem 1.5rem; border-radius: 2px; border: 1px solid var(--cream-dark); font-weight: 500; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
-        .btn-copy-only:hover { border-color: var(--fox-600); color: var(--fox-600); }
-        .copy-hint { font-size: 0.8rem; color: var(--stone-600); text-align: center; margin-top: 0.5rem; }
+        .form-success {
+            display: none;
+            background-color: rgba(34, 197, 94, 0.15);
+            border: 1px solid #22c55e;
+            color: #15803d;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        .form-success.active { display: block; }
+        .form-error {
+            display: none;
+            background-color: rgba(239, 68, 68, 0.15);
+            border: 1px solid #ef4444;
+            color: #b91c1c;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        .form-error.active { display: block; }
         
         .max-direct { display: inline-flex; align-items: center; gap: 0.5rem; background-color: #0077FF; color: white; padding: 0.75rem 1.5rem; border-radius: 2px; text-decoration: none; font-weight: 500; margin-top: 1rem; transition: all 0.3s; }
         .max-direct:hover { background-color: #0055CC; }
@@ -302,13 +305,8 @@
         .fullscreen-close:hover { background: var(--fox-500); transform: scale(1.15); }
         .fullscreen-close svg { width: 32px; height: 32px; }
         
-        @media (max-width: 1200px) {
-            .rooms-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 1024px) {
-            .activities-grid { grid-template-columns: repeat(2, 1fr); }
-            .gallery-grid-large { grid-template-columns: repeat(2, 1fr); }
-        }
+        @media (max-width: 1200px) { .rooms-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 1024px) { .activities-grid { grid-template-columns: repeat(2, 1fr); } .gallery-grid-large { grid-template-columns: repeat(2, 1fr); } }
         
         @media (max-width: 768px) {
             .hero { background-attachment: scroll; background-image: linear-gradient(rgba(12, 10, 9, 0.35), rgba(12, 10, 9, 0.65)), url('hero-bg.jpg'); }
@@ -426,7 +424,6 @@
         </div>
     </section>
 
-    <!-- ===== ПРОЖИВАНИЕ (4 КАРТОЧКИ В РЯД) ===== -->
     <section class="rooms-section section-beige" id="rooms">
         <div class="section-container">
             <div class="text-center">
@@ -435,8 +432,6 @@
                 <p class="section-subtitle">Каждый дом оформлен как апартаменты разных категорий — можно выбрать подходящий формат. В домах есть всё для комфортного проживания: сауна, дровяной камин и джакузи.</p>
             </div>
             <div class="rooms-grid">
-                
-                <!-- КАРТОЧКА 1: Дома №3, №4 и №5 -->
                 <div class="room-card" onclick="openModal('modal-cabin345')">
                     <img src="cabin4-exterior.jpg" alt="Двухэтажные дома №3, №4 и №5">
                     <div class="room-card-content">
@@ -449,8 +444,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- КАРТОЧКА 2: Дом №6 -->
                 <div class="room-card" onclick="openModal('modal-cabin6')">
                     <img src="cabin6-exterior.jpg" alt="Дом №6">
                     <div class="room-card-content">
@@ -463,8 +456,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- КАРТОЧКА 3: Дом №7 -->
                 <div class="room-card" onclick="openModal('modal-cabin7')">
                     <img src="cabin7-exterior.jpg" alt="Дом №7">
                     <div class="room-card-content">
@@ -477,8 +468,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- КАРТОЧКА 4: Особняк -->
                 <div class="room-card" onclick="openModal('modal-mansion')">
                     <img src="mansion-exterior.jpg" alt="Особняк Черного Лиса">
                     <div class="room-card-content">
@@ -491,7 +480,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
             <div class="text-center-btn">
                 <a href="#booking" class="btn-outline">Смотреть все варианты размещения</a>
@@ -499,7 +487,6 @@
         </div>
     </section>
 
-    <!-- ===== МОДАЛЬНЫЕ ОКНА ===== -->
     <div id="modal-cabin345" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -599,6 +586,9 @@
                 <img src="mansion-hall-chandelier.jpg" alt="Банкетный зал с люстрой и проектором" onclick="openFullscreen(this.src)">
                 <img src="mansion-living.jpg" alt="Гостиная" onclick="openFullscreen(this.src)">
                 <img src="mansion-decor.jpg" alt="Интерьер: картина и декор" onclick="openFullscreen(this.src)">
+                <img src="mansion-armchair.jpg" alt="Мягкое кресло и кофейный столик" onclick="openFullscreen(this.src)">
+                <img src="mansion-sofa.jpg" alt="Диван с картиной" onclick="openFullscreen(this.src)">
+                <img src="mansion-cabinet.jpg" alt="Деревянный комод и картина" onclick="openFullscreen(this.src)">
                 <img src="mansion-stairs.jpg" alt="Лестница с люстрой" onclick="openFullscreen(this.src)">
                 <img src="mansion-entrance.jpg" alt="Прихожая с зеркалом" onclick="openFullscreen(this.src)">
                 <img src="mansion-sound.jpg" alt="Акустика и микрофоны" onclick="openFullscreen(this.src)">
@@ -651,7 +641,7 @@
                 <div class="booking-form" id="booking">
                     <h3>Начните планировать отдых</h3>
                     <p>Оставьте заявку — мы ответим в течение 15 минут.</p>
-                    <form id="bookingForm" onsubmit="prepareBooking(event)">
+                    <form id="bookingForm" onsubmit="sendToTelegram(event)">
                         <div class="form-group"><label>Ваше имя *</label><input type="text" name="name" placeholder="Иван Иванов" required></div>
                         <div class="form-group"><label>Телефон *</label><input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required></div>
                         <div class="form-row">
@@ -670,21 +660,17 @@
                             </select>
                         </div>
                         <div class="form-group"><label>Комментарий</label><textarea name="comment" placeholder="Количество гостей, пожелания..."></textarea></div>
-                        <button type="submit" class="btn-submit" id="submitBtn">Сформировать заявку</button>
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                            Отправить заявку
+                        </button>
+                        <div class="form-success" id="formSuccess">✅ Заявка отправлена! Мы свяжемся с вами в ближайшее время.</div>
+                        <div class="form-error" id="formError">❌ Ошибка отправки. Пожалуйста, напишите нам напрямую.</div>
                         <p class="form-disclaimer">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</p>
                     </form>
-                    <div class="booking-result" id="bookingResult">
-                        <h4>📋 Ваша заявка готова к отправке</h4>
-                        <div class="booking-result-text" id="bookingText"></div>
-                        <div class="booking-result-buttons">
-                            <button class="btn-copy-open" onclick="copyAndOpenMax()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>Скопировать и открыть Max</button>
-                            <button class="btn-copy-only" onclick="copyOnly()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>Только скопировать текст</button>
-                            <p class="copy-hint" id="copyHint">Скопируйте текст и вставьте его в чат Max (Cmd+V / Ctrl+V)</p>
-                        </div>
-                    </div>
                     <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--cream-dark);">
                         <p style="color: var(--stone-700); font-size: 0.875rem; margin-bottom: 0.75rem;">Или напишите нам напрямую:</p>
-                        <a href="https://web.max.ru/480388266?" target="_blank" class="max-direct"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Написать в Max</a>
+                        <a href="https://web.max.ru/480388266" target="_blank" class="max-direct"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Написать в Max</a>
                     </div>
                 </div>
             </div>
@@ -696,42 +682,113 @@
     </footer>
 
     <script>
-        const MAX_CHAT_URL = 'https://web.max.ru/480388266';
-        let currentBookingText = '';
+        // ===== НАСТРОЙКИ TELEGRAM БОТА =====
+        const TELEGRAM_BOT_TOKEN = '9172976828:AAG1PSwEtMLbrP8OdYsKeMsEdB--bPK3e9c';
+        const TELEGRAM_CHAT_ID = '595098892';
+        // =====================================
+
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
         btn.addEventListener('click', () => menu.classList.toggle('active'));
+        
         const header = document.getElementById('header');
-        window.addEventListener('scroll', () => { if (window.scrollY > 50) header.classList.add('scrolled'); else header.classList.remove('scrolled'); });
+        window.addEventListener('scroll', () => { 
+            if (window.scrollY > 50) header.classList.add('scrolled'); 
+            else header.classList.remove('scrolled'); 
+        });
+        
         function openModal(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow = 'hidden'; }
         function closeModal(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = 'auto'; }
-        document.querySelectorAll('.modal').forEach(modal => { modal.addEventListener('click', function(e) { if (e.target === this) { this.classList.remove('active'); document.body.style.overflow = 'auto'; } }); });
-        function openFullscreen(src) { document.getElementById('fullscreen-img').src = src; document.getElementById('fullscreen-viewer').classList.add('active'); document.body.style.overflow = 'hidden'; }
-        function closeFullscreen() { document.getElementById('fullscreen-viewer').classList.remove('active'); document.body.style.overflow = 'auto'; }
-        document.getElementById('fullscreen-viewer').addEventListener('click', function(e) { if (e.target === this) closeFullscreen(); });
-        document.addEventListener('keydown', function(event) { if (event.key === 'Escape') { document.querySelectorAll('.modal.active').forEach(m => m.classList.remove('active')); document.getElementById('fullscreen-viewer').classList.remove('active'); document.body.style.overflow = 'auto'; } });
-        function prepareBooking(event) {
+        document.querySelectorAll('.modal').forEach(modal => { 
+            modal.addEventListener('click', function(e) { 
+                if (e.target === this) { 
+                    this.classList.remove('active'); 
+                    document.body.style.overflow = 'auto'; 
+                } 
+            }); 
+        });
+        
+        function openFullscreen(src) { 
+            document.getElementById('fullscreen-img').src = src; 
+            document.getElementById('fullscreen-viewer').classList.add('active'); 
+            document.body.style.overflow = 'hidden'; 
+        }
+        function closeFullscreen() { 
+            document.getElementById('fullscreen-viewer').classList.remove('active'); 
+            document.body.style.overflow = 'auto'; 
+        }
+        document.getElementById('fullscreen-viewer').addEventListener('click', function(e) { 
+            if (e.target === this) closeFullscreen(); 
+        });
+        
+        document.addEventListener('keydown', function(event) { 
+            if (event.key === 'Escape') { 
+                document.querySelectorAll('.modal.active').forEach(m => m.classList.remove('active')); 
+                document.getElementById('fullscreen-viewer').classList.remove('active'); 
+                document.body.style.overflow = 'auto'; 
+            } 
+        });
+
+        // ===== ОТПРАВКА ЗАЯВКИ В TELEGRAM =====
+        async function sendToTelegram(event) {
             event.preventDefault();
+            
             const form = event.target;
-            currentBookingText = `Здравствуйте! Хочу забронировать отдых в загородном комплексе "Черный Лис".\n\n👤 Имя: ${form.name.value}\n📞 Телефон: ${form.phone.value}\n📅 Дата заезда: ${form.checkin.value || 'Не указана'}\n📅 Дата выезда: ${form.checkout.value || 'Не указана'}\n🏠 Интересующий дом: ${form.house.value}\n💬 Комментарий: ${form.comment.value || 'Нет'}`;
-            document.getElementById('bookingText').textContent = currentBookingText;
-            document.getElementById('bookingResult').classList.add('active');
-            document.getElementById('copyHint').textContent = 'Скопируйте текст и вставьте его в чат Max (Cmd+V / Ctrl+V)';
-            document.getElementById('copyHint').style.color = 'var(--stone-600)';
-            document.getElementById('bookingResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const submitBtn = document.getElementById('submitBtn');
+            const successMsg = document.getElementById('formSuccess');
+            const errorMsg = document.getElementById('formError');
+            
+            successMsg.classList.remove('active');
+            errorMsg.classList.remove('active');
+            
+            const name = form.name.value.trim();
+            const phone = form.phone.value.trim();
+            const checkin = form.checkin.value || 'Не указана';
+            const checkout = form.checkout.value || 'Не указана';
+            const house = form.house.value;
+            const comment = form.comment.value.trim() || 'Нет';
+            
+            const message = `🦊 <b>Новая заявка с сайта «Черный Лис»</b>
+
+👤 <b>Имя:</b> ${name}
+📞 <b>Телефон:</b> ${phone}
+📅 <b>Заезд:</b> ${checkin}
+📅 <b>Выезд:</b> ${checkout}
+🏠 <b>Дом:</b> ${house}
+💬 <b>Комментарий:</b> ${comment}`;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span style="opacity:0.7">Отправка...</span>';
+            
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok) {
+                    successMsg.classList.add('active');
+                    form.reset();
+                    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    throw new Error('Telegram API error: ' + data.description);
+                }
+            } catch (error) {
+                console.error('Ошибка отправки:', error);
+                errorMsg.classList.add('active');
+                errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>Отправить заявку';
+            }
         }
-        async function copyAndOpenMax() {
-            try { await navigator.clipboard.writeText(currentBookingText); } catch (err) { fallbackCopy(currentBookingText); }
-            document.getElementById('copyHint').textContent = '✅ Текст скопирован! Открываем Max — вставьте текст (Cmd+V / Ctrl+V) и отправьте.';
-            document.getElementById('copyHint').style.color = '#22c55e';
-            window.open(MAX_CHAT_URL, '_blank');
-        }
-        async function copyOnly() {
-            try { await navigator.clipboard.writeText(currentBookingText); } catch (err) { fallbackCopy(currentBookingText); }
-            document.getElementById('copyHint').textContent = '✅ Текст скопирован в буфер обмена! Теперь откройте Max и вставьте (Cmd+V / Ctrl+V).';
-            document.getElementById('copyHint').style.color = '#22c55e';
-        }
-        function fallbackCopy(text) { const textarea = document.createElement('textarea'); textarea.value = text; textarea.style.position = 'fixed'; textarea.style.opacity = '0'; document.body.appendChild(textarea); textarea.select(); try { document.execCommand('copy'); } catch (err) { console.error('Не удалось скопировать:', err); } document.body.removeChild(textarea); }
     </script>
 </body>
 </html>
